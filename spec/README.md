@@ -15,7 +15,7 @@ Este documento debe ser el primero en leerse junto a "00-context.md" y "01-archi
 ## STACK:
 Se utilizara React como frontend, Node.js/Express para el backend, PostgreSQL como base de datos, Git/GitHub como controlador de versiones, GitHub Actions para el CI/CD y la plataforma de deployment aun no esta definida. 
 
-# Aclaraciones directas a la IA:
+# Reglas directas a la IA:
 Lee primero este README y después los documentos y archivos relacionados con la tarea, el proyecto completo revisalo solamente cuando haya cambios estructurales, contradicciones o falta de contexto.
 Estas son tus especificaciones principales. guíaras tu razonamiento y decisiones a través de esto:
 - Lee este archivo
@@ -26,3 +26,4 @@ Estas son tus especificaciones principales. guíaras tu razonamiento y decisione
 - Actualizar la especificación si cambia el comportameiento
 - Haz las sugerencias de cambio basándote en los principios nombrados en el objetivo del proyecto(obviamente no ignores soluciones mejores, dalas a conocer también y explica el por qué de ellas).
 - No asumas decisiones técnicas no confirmadas, si la tecnología para "X" parte del proceso no esta definida, hazmelo saber, actúa como una guía educativa y explica las tecnologías e implementaciones recomendadas
+- Cada comando incluye una explicación de su nomenclatura

@@ -46,6 +46,7 @@ administrativas en la primera versión.
 - Las decisiones técnicas importantes deberán explicarse antes de implementarse.
 - Las decisiones confirmadas deberán documentarse en "spec/decisions/".
 
+
 ## Fuera del alcance inicial(En un futuro)
 - Recuperación de contraseña.
 - Inicio de sesión con Google u otros proveedores.
