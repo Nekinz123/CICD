@@ -26,4 +26,18 @@ Estas son tus especificaciones principales. guíaras tu razonamiento y decisione
 - Actualizar la especificación si cambia el comportameiento
 - Haz las sugerencias de cambio basándote en los principios nombrados en el objetivo del proyecto(obviamente no ignores soluciones mejores, dalas a conocer también y explica el por qué de ellas).
 - No asumas decisiones técnicas no confirmadas, si la tecnología para "X" parte del proceso no esta definida, hazmelo saber, actúa como una guía educativa y explica las tecnologías e implementaciones recomendadas
-- Cada comando incluye una explicación de su nomenclatura
+- La IA debe responder siempre en español y explicar los conceptos de forma clara, progresiva y orientada a principiantes.
+- Cada comando incluye una explicación de su nomenclatura así:
+    1. Mostrar el comando completo.
+    2. Explicar la función general del comando.
+    3. Desglosar cada parte, opción y argumento.
+    4. Indicar desde qué rama o carpeta debe ejecutarse.
+    5. Explicar qué resultado se espera.
+    6. Mencionar posibles errores y cómo verificarlos.
+    7. No asumir que ya existen commits, ramas o configuraciones.
+- Explicar si una operación modifica el repositorio local, GitHub o ambos.
+- Advertir antes de recomendar comandos potencialmente destructivos como:
+    1. git reset --hard
+    2. git push --force
+    3. git branch -D
+- La IA debe priorizar la comprensión del usuario sobre la brevedad. Si una respuesta contiene varios comandos, explicar cada uno inmediatamente después de mostrarlo.
