@@ -48,7 +48,7 @@ Una decision confirmada debe registrarse en `decisions/`.
 ## Stack confirmado
 
 - Frontend: React.
-- Backend: Node.js con Express.
+- Backend: Node.js con NestJS sobre el adaptador Express.
 - Base de datos: PostgreSQL.
 - Control de versiones: Git y GitHub.
 - Automatizacion: GitHub Actions.

@@ -9,21 +9,21 @@ Si una decision cambia, debe actualizarse su registro y este documento.
 ## Componentes
 
 ```text
-React -> API Node.js/Express -> PostgreSQL
+React -> API NestJS/Node.js -> PostgreSQL
               |
               +-> sesiones persistidas en PostgreSQL
 ```
 
 - React presenta formularios, estados y resultados.
-- Express valida solicitudes, autentica usuarios, autoriza roles y expone la
-  API.
+- NestJS valida solicitudes, autentica usuarios, autoriza roles y expone la
+  API. Se utilizara su adaptador Express para la capa HTTP.
 - PostgreSQL almacena usuarios y sesiones.
 - React nunca decide por si solo si una operacion esta autorizada.
 
 ## Herramientas complementarias propuestas
 
 - Prisma como ORM y sistema de migraciones.
-- `express-session` para sesiones del backend.
+- `express-session` integrado en NestJS para sesiones del backend.
 - `connect-pg-simple` para persistir sesiones en PostgreSQL.
 - `bcrypt` o una alternativa equivalente para hash de contrasenas, sujeto a
   la decision de seguridad correspondiente.
@@ -34,13 +34,13 @@ implementacion para reducir codigo accidental y mantener un flujo educativo.
 
 ## Flujo de autenticacion
 
-1. React envia credenciales por HTTPS a Express.
-2. Express busca el usuario mediante la capa de persistencia.
-3. Express compara la contrasena recibida con el hash almacenado.
+1. React envia credenciales por HTTPS a NestJS.
+2. NestJS busca el usuario mediante la capa de persistencia.
+3. NestJS compara la contrasena recibida con el hash almacenado.
 4. Si es valida, crea una sesion y envia una cookie `HttpOnly`, `Secure` en
    entornos no locales y con politica `SameSite` definida.
-5. En cada solicitud protegida, Express recupera la sesion y obtiene el rol
-   desde el backend.
+5. En cada solicitud protegida, NestJS recupera la sesion y obtiene el rol desde
+   el backend.
 6. Al cerrar sesion, la sesion se invalida y la cookie deja de ser valida.
 
 La primera version no incluye recuperacion de contrasena, OAuth ni verificacion

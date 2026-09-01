@@ -5,7 +5,7 @@
 
 ## Contexto
 
-El stack confirmado define React, Node.js/Express, PostgreSQL, Git/GitHub y
+El stack confirmado define React, Node.js/NestJS, PostgreSQL, Git/GitHub y
 GitHub Actions, pero no define ORM, hash de contrasenas, sesiones ni entorno
 local.
 
@@ -16,7 +16,8 @@ Se usara:
 - Prisma para acceso a PostgreSQL y migraciones.
 - Una libreria de hash segura para contrasenas, preferentemente Argon2 si la
   compatibilidad del entorno lo permite; bcrypt es la alternativa educativa.
-- `express-session` con `connect-pg-simple` para sesiones persistidas.
+- `express-session` integrado en NestJS, con `connect-pg-simple`, para sesiones
+  persistidas.
 - Docker Compose para levantar PostgreSQL y los servicios locales.
 
 ## Motivo

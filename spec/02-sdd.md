@@ -91,10 +91,10 @@ son comprensibles.
 
 **Actividades:**
 
-- Crear servidor Express y endpoint `/health`.
-- Configurar rutas, controladores, servicios y persistencia.
+- Crear aplicacion NestJS y endpoint `/health`.
+- Configurar modulos, controladores, servicios/providers y persistencia.
 - Agregar validacion de solicitudes.
-- Agregar manejo centralizado de errores.
+- Agregar manejo centralizado de errores mediante filters.
 - Definir CORS segun entorno.
 - Escribir pruebas basicas de salud y errores.
 
@@ -145,8 +145,8 @@ en datos de rol enviados por React.
 
 **Actividades:**
 
-- Crear middleware de autenticacion.
-- Crear middleware de autorizacion para `ADMIN`.
+- Crear guard de autenticacion.
+- Crear guard de autorizacion para `ADMIN`.
 - Implementar `GET`, `POST`, `PATCH` y `DELETE` de usuarios.
 - Validar y hashear contrasenas nuevas.
 - Definir las reglas para editar roles y eliminar administradores.

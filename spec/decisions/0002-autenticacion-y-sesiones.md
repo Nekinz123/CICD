@@ -7,14 +7,14 @@
 
 El producto necesita login y reconocimiento de roles. Ocultar informacion en
 React no protege una operacion, por lo que la identidad debe ser validada en
-Express.
+NestJS.
 
 ## Decision
 
-Se usaran sesiones gestionadas por Express y persistidas en PostgreSQL. El
-servidor enviara una cookie de sesion con `HttpOnly`, `SameSite` y `Secure` en
-entornos HTTPS. El rol se obtendra del usuario asociado a la sesion y no de
-datos enviados por el frontend.
+Se usaran sesiones gestionadas por NestJS mediante `express-session` y
+persistidas en PostgreSQL. El servidor enviara una cookie de sesion con
+`HttpOnly`, `SameSite` y `Secure` en entornos HTTPS. El rol se obtendra del
+usuario asociado a la sesion y no de datos enviados por el frontend.
 
 ## Motivo
 
