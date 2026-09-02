@@ -55,7 +55,7 @@ Una decision confirmada debe registrarse en `decisions/`.
 - Contenedores locales: Docker y Docker Compose.
 - Despliegue: Microsoft Azure.
 
-Las herramientas complementarias propuestas y sus motivos estan en
+Las herramientas complementarias confirmadas y sus motivos estan en
 `01-architecture.md` y `decisions/`.
 
 ## Orden de lectura

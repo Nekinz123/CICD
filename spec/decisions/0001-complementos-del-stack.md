@@ -14,8 +14,7 @@ local.
 Se usara:
 
 - Prisma para acceso a PostgreSQL y migraciones.
-- Una libreria de hash segura para contrasenas, preferentemente Argon2 si la
-  compatibilidad del entorno lo permite; bcrypt es la alternativa educativa.
+- `argon2` `0.45.1` para hash seguro de contrasenas.
 - `express-session` integrado en NestJS, con `connect-pg-simple`, para sesiones
   persistidas.
 - Docker Compose para levantar PostgreSQL y los servicios locales.
@@ -30,5 +29,5 @@ grande.
 
 - Se deben aprender Prisma, sesiones y configuracion de Docker.
 - Las sesiones requieren una tabla adicional en PostgreSQL.
-- La libreria de hash se debe confirmar mediante pruebas y documentacion de
-  seguridad antes de publicar.
+- Argon2 se debe validar mediante pruebas y documentacion de seguridad antes de
+  publicar; la version base esta fijada en la ADR 0005.
