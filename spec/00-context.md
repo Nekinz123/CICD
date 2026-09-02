@@ -55,7 +55,7 @@ se definen en `01-architecture.md` y `decisions/`.
 ## Stack confirmado
 
 - React para el frontend.
-- Node.js y Express para el backend.
+- Node.js y NestJS sobre el adaptador Express para el backend.
 - PostgreSQL para la base de datos.
 - Git y GitHub para control de versiones y colaboracion.
 - GitHub Actions para CI/CD.
