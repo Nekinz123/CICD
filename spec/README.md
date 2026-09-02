@@ -48,14 +48,14 @@ Una decision confirmada debe registrarse en `decisions/`.
 ## Stack confirmado
 
 - Frontend: React.
-- Backend: Node.js con Express.
+- Backend: Node.js con NestJS sobre el adaptador Express.
 - Base de datos: PostgreSQL.
 - Control de versiones: Git y GitHub.
 - Automatizacion: GitHub Actions.
 - Contenedores locales: Docker y Docker Compose.
 - Despliegue: Microsoft Azure.
 
-Las herramientas complementarias propuestas y sus motivos estan en
+Las herramientas complementarias confirmadas y sus motivos estan en
 `01-architecture.md` y `decisions/`.
 
 ## Orden de lectura

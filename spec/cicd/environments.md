@@ -2,7 +2,7 @@
 
 ## Local
 
-- React, Express y PostgreSQL se ejecutan con la configuracion de desarrollo.
+- React, NestJS y PostgreSQL se ejecutan con la configuracion de desarrollo.
 - Docker Compose proporciona PostgreSQL y los servicios necesarios.
 - Se permiten seeds y datos de prueba que nunca se usan en Azure.
 

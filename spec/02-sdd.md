@@ -10,6 +10,33 @@ La regla general de cada tarea es: especificar, implementar, probar, revisar
 seguridad, documentar y verificar. Las pruebas no se dejan exclusivamente para
 el final.
 
+## Estrategia de implementacion por bloques
+
+Las etapas de implementacion se ejecutaran por bloques funcionales y no como
+capas parcialmente inicializadas. No se crearan modulos, servicios o archivos
+vacios mucho antes de que sean necesarios.
+
+El orden de trabajo sera:
+
+1. Completar casi todo el frontend con mocks temporales: pantallas, navegacion,
+   estados, formularios y experiencia responsive.
+2. Crear NestJS y PostgreSQL juntos cuando el frontend este listo para datos
+   reales. En este bloque se incorporaran Prisma, migraciones y seed.
+3. Implementar y conectar la autenticacion completa: login, sesiones, logout y
+   consulta de identidad.
+4. Implementar y conectar la autorizacion y el CRUD administrativo.
+5. Ejecutar calidad, seguridad, Docker, CI/CD y despliegue.
+
+El contrato de API, los payloads y los estados esperados deben definirse antes
+de construir los mocks. Los mocks solo representan temporalmente ese contrato y
+se reemplazaran por la implementacion real sin cambiar innecesariamente la
+experiencia ya construida.
+
+Las etapas 4 y 5 del plan, backend y persistencia, se consideran un unico bloque
+de fundacion cuando se ejecute esta estrategia. Cada bloque puede dividirse en
+tareas pequenas, pero no se inicializara el bloque siguiente hasta cumplir el
+criterio de salida del anterior.
+
 ## Etapas
 
 ### 0. Descubrimiento y alcance
@@ -37,7 +64,10 @@ principales.
 **Actividades:**
 
 - Confirmar estructura de frontend, backend, pruebas y documentacion.
-- Elegir versiones de Node.js, React, PostgreSQL y package manager.
+- Usar las versiones base confirmadas en `spec/01-architecture.md` y registrar
+  las versiones exactas resueltas en el lockfile.
+- Verificar localmente Node.js, npm, Git y Docker Desktop en las versiones base
+  confirmadas.
 - Crear scripts de desarrollo, pruebas, linting y build.
 - Crear `.env.example` sin secretos.
 - Confirmar ramas `main`, `develop`, `testing` y `feature/<nombre>`.
@@ -91,10 +121,10 @@ son comprensibles.
 
 **Actividades:**
 
-- Crear servidor Express y endpoint `/health`.
-- Configurar rutas, controladores, servicios y persistencia.
+- Crear aplicacion NestJS y endpoint `/health`.
+- Configurar modulos, controladores, servicios/providers y persistencia.
 - Agregar validacion de solicitudes.
-- Agregar manejo centralizado de errores.
+- Agregar manejo centralizado de errores mediante filters.
 - Definir CORS segun entorno.
 - Escribir pruebas basicas de salud y errores.
 
@@ -145,8 +175,8 @@ en datos de rol enviados por React.
 
 **Actividades:**
 
-- Crear middleware de autenticacion.
-- Crear middleware de autorizacion para `ADMIN`.
+- Crear guard de autenticacion.
+- Crear guard de autorizacion para `ADMIN`.
 - Implementar `GET`, `POST`, `PATCH` y `DELETE` de usuarios.
 - Validar y hashear contrasenas nuevas.
 - Definir las reglas para editar roles y eliminar administradores.
