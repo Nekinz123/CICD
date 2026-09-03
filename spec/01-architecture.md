@@ -34,15 +34,15 @@ educativo.
 
 ## Versiones base confirmadas
 
-Estas son las versiones estables seleccionadas al 2026-09-01. Las versiones
+Estas son las versiones estables seleccionadas al 2026-09-02. Las versiones
 exactas instaladas quedaran registradas en el lockfile del package manager.
 
 | Componente | Version | Nota |
 | --- | --- | --- |
-| Node.js | `24.20.0` | LTS |
+| Node.js | `24.20.0` | Instalacion local |
 | NestJS | `12.0.1` | `@nestjs/common`, `core`, `platform-express` y `testing` |
 | React | `19.2.8` | Incluye `react-dom` en la misma version |
-| TypeScript | `7.0.2` | Compilador del backend y frontend |
+| TypeScript | `6.0.3` | Compilador del backend y frontend |
 | Vite | `8.2.2` | Build y servidor de desarrollo del frontend |
 | `@vitejs/plugin-react` | `6.1.1` | Integracion React para Vite |
 | `@types/react` | `19.2.18` | Tipos de React |
@@ -66,10 +66,10 @@ exactas instaladas quedaran registradas en el lockfile del package manager.
 | jsdom | `30.0.1` | Entorno DOM para pruebas |
 | ESLint | `10.9.1` | Analisis estatico |
 | Prettier | `3.9.6` | Formateo |
-| `@types/node` | `24.13.3` | Tipos compatibles con Node.js 24 |
-| Git | `2.55.0` | Control de versiones local |
+| `@types/node` | `26.4.1` | Tipos de Node.js |
+| Git | `2.48.1.windows.1` | Instalacion local |
 | Docker Desktop | `4.88.1` | Entorno local; incluye Docker Compose |
-| Package manager | `npm` `12.0.2` | Gestor de paquetes del proyecto |
+| Package manager | `npm` `11.19.0` | Instalacion local |
 
 No se utilizaran versiones `alpha`, `beta`, `rc`, `canary`, `experimental` ni
 otras versiones de pre-lanzamiento en los entornos del proyecto. Los parches de

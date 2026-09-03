@@ -1,7 +1,7 @@
 # ADR 0005: Versiones base del stack
 
 - Estado: aceptada.
-- Fecha: 2026-09-01.
+- Fecha: 2026-09-02.
 
 ## Contexto
 
@@ -13,10 +13,11 @@ cambios incompatibles o versiones de pre-lanzamiento sin una decision explicita.
 
 Se usaran estas versiones estables base:
 
-- Node.js `24.20.0` LTS.
+- Node.js `24.20.0` (instalacion local).
 - NestJS `12.0.1` con `@nestjs/platform-express`.
 - React `19.2.8` y `react-dom` `19.2.8`.
-- TypeScript `7.0.2`.
+- Babel React Compiler: `1.0.0`.
+- TypeScript `6.0.3`.
 - Vite `8.2.2` y `@vitejs/plugin-react` `6.1.1`.
 - `@types/react` `19.2.18` y `@types/react-dom` `19.2.5`.
 - Prisma y `@prisma/client` `7.10.0`.
@@ -31,10 +32,10 @@ Se usaran estas versiones estables base:
 - Vitest `4.1.11`, `@testing-library/react` `16.3.3`,
   `@testing-library/jest-dom` `7.0.1` y jsdom `30.0.1`.
 - ESLint `10.9.1` y Prettier `3.9.6`.
-- `@types/node` `24.13.3`.
-- Git `2.55.0`.
+- `@types/node` `26.4.1`.
+- Git `2.48.1.windows.1` (instalacion local).
 - Docker Desktop `4.88.1`, usando el Compose incluido.
-- `npm` `12.0.2` como package manager.
+- `npm` `11.19.0` (instalacion local) como package manager.
 
 Las dependencias se instalaran mediante un lockfile versionado y CI usara una
 instalacion reproducible. No se usaran versiones `alpha`, `beta`, `rc`,
@@ -43,7 +44,8 @@ seguridad compatibles se incorporaran y se probaran antes de integrarlas.
 
 ## Motivo
 
-Node.js 24 es la linea LTS seleccionada para ejecucion. NestJS, React, Vite y
+Node.js 24.20.0 y npm 11.19.0 se conservan porque son las versiones instaladas
+localmente. Git 2.48.1.windows.1 tambien se conserva por la misma razon. NestJS, React, Vite y
 las herramientas de calidad y pruebas se fijan en sus releases estables
 actuales. Prisma `7.10.0` se elige porque la etiqueta
 `latest` apunta a una release candidate de Prisma 8, que no cumple el criterio
