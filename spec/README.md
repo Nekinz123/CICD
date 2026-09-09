@@ -12,7 +12,6 @@ seguridad, pruebas, Git, CI/CD, Docker y Azure.
 - `versiones.md`: unica fuente de versiones; no cambiar valores sin una nueva
   decision aprobada.
 - `operacion.md`: CI/CD, entornos y releases.
-- `decisiones.md`: decisiones tecnicas aceptadas y sus consecuencias.
 
 Lee siempre los cuatro primeros documentos. Lee los demas solo cuando la tarea
 los necesite. Si hay contradiccion, detente y corrige la especificacion antes

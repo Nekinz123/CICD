@@ -5,7 +5,7 @@ Fuente unica. No cambiar ningun valor sin una decision nueva y aprobada.
 | Componente | Version | Nota |
 | --- | --- | --- |
 | Node.js | `24.20.0` | instalacion local |
-| NestJS | `12.0.1` | common, core, platform-express y testing |
+| NestJS | `12.0.0` | common, core, platform-express y testing | Con dependencias 12.0.1
 | React | `19.2.8` | incluye react-dom |
 | react-dom | `19.2.8` | misma version que React |
 | Babel React Compiler | `1.0.0` | compilador React |

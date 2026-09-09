@@ -9,12 +9,11 @@ Antes de analizar, responder, ejecutar comandos o modificar archivos:
 2. Lee `spec/contexto.md`.
 3. Lee `spec/arquitectura.md`.
 4. Lee `spec/plan.md`.
-5. Lee `spec/versiones.md`, `spec/operacion.md` o `spec/decisiones.md` solo si
-   la tarea los necesita.
+5. Lee `spec/versiones.md`, `spec/operacion.md` solo si la tarea los necesita.
+6. NO RELEER ARCHIVOS a menos que sea necesario para lo que se esta pidiendo.
 
 No comiences hasta completar esas lecturas. Si un archivo requerido no existe o
 no puede leerse, informa el problema y no continúes.
-Antes de responder, indica qué archivos de especificación leíste. Si un
-documento requerido no existe o no puede leerse, informa el problema y no
+Si un documento requerido no existe o no puede leerse, informa el problema y no
 continúes.
 No implementes nada a menos que el usuario lo autorice expresamente.
