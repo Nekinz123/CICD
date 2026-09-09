@@ -3,45 +3,7 @@
 Referencia practica para trabajar con repositorios locales y remotos como
 GitHub.
 
-## 1. Conceptos basicos
-
-- **Repositorio local:** copia del proyecto en tu ordenador.
-- **Repositorio remoto:** repositorio alojado en GitHub u otro servidor.
-- **Commit:** registro de cambios guardado en el historial local.
-- **Rama:** linea independiente de trabajo.
-- **`origin`:** nombre habitual del repositorio remoto principal.
-- **Rama remota:** referencia local del estado conocido del remoto, por ejemplo
-  `origin/develop`. No es una rama local de trabajo.
-- **`HEAD`:** commit o rama que tienes actualmente seleccionada.
-
-El flujo normal es:
-
-```text
-archivos -> staging -> commit local -> push -> GitHub
-GitHub -> fetch/pull -> repositorio local
-```
-
-## 2. Configuracion inicial
-
-### `git config`
-
-Configura la identidad y las preferencias de Git.
-
-```bash
-git config --global user.name "Tu Nombre"
-git config --global user.email "tu@email.com"
-git config --global init.defaultBranch main
-git config --list
-```
-
-Parametros importantes:
-
-- `--global`: aplica la configuracion a todos tus repositorios.
-- `--local`: aplica la configuracion solo al repositorio actual.
-- `--list`: muestra la configuracion activa.
-- `--get <clave>`: consulta una clave concreta.
-
-## 3. Crear u obtener un repositorio
+## 1. Crear u obtener un repositorio
 
 ### `git clone`
 
@@ -50,19 +12,7 @@ Descarga un repositorio remoto y crea una copia local.
 ```bash
 git clone <url>
 git clone <url> <carpeta>
-git clone --branch develop <url>
 ```
-
-Parametros importantes:
-
-- `<url>`: URL HTTPS o SSH del repositorio.
-- `<carpeta>`: nombre de la carpeta local.
-- `--branch <rama>` o `-b <rama>`: clona y selecciona una rama concreta.
-- `--depth 1`: descarga solo el historial mas reciente; reduce el tamaño, pero
-  limita algunas operaciones sobre el historial.
-
-Clonar normalmente descarga referencias de todas las ramas remotas, pero solo
-crea localmente la rama por defecto. Para crear una rama local desde una remota:
 
 ```bash
 git switch --track origin/develop
@@ -72,14 +22,7 @@ git switch --track origin/develop
 
 Crea un repositorio Git dentro de la carpeta actual.
 
-```bash
-git init
-git init -b main
-```
-
-No se necesita `git init` si el proyecto ya fue clonado.
-
-## 4. Revisar cambios
+## 2. Revisar cambios
 
 ### `git status`
 
@@ -115,20 +58,8 @@ git diff --staged
 
 Consulta el historial de commits.
 
-```bash
-git log
-git log --oneline
-git log --oneline --graph --decorate --all
-git log -n 5
-```
 
-- `--oneline`: muestra cada commit en una linea.
-- `--graph`: dibuja las ramas y fusiones.
-- `--decorate`: muestra nombres de ramas y etiquetas.
-- `--all`: incluye todas las ramas.
-- `-n <numero>`: limita la cantidad de commits.
-
-## 5. Preparar y guardar cambios
+## 3. Preparar y guardar cambios
 
 ### `git add`
 
@@ -170,7 +101,7 @@ git diff --staged
 git commit -m "Describe el cambio"
 ```
 
-## 6. Deshacer cambios
+## 4. Deshacer cambios
 
 ### `git restore`
 
@@ -178,44 +109,10 @@ Descarta cambios no confirmados o quita archivos del staging.
 
 ```bash
 git restore <archivo>
-git restore --staged <archivo>
-git restore --source <commit> -- <archivo>
 ```
+### 
 
-- Sin `--staged`: descarta cambios del archivo que aun no estan en un commit.
-- `--staged`: quita el archivo del staging, pero conserva sus cambios.
-- `--source <commit>`: recupera el archivo desde otro commit.
-
-La primera forma puede eliminar cambios locales. Revisa `git diff` antes de
-usarla.
-
-### `git revert`
-
-Crea un nuevo commit que invierte los cambios de otro commit. Es la opcion
-segura para deshacer cambios que ya fueron publicados.
-
-```bash
-git revert <commit>
-git revert <commit-inicial>..<commit-final>
-```
-
-- `<commit>`: identificador, normalmente los primeros caracteres del hash.
-
-### `git reset`
-
-Mueve la referencia de la rama y debe usarse con cuidado.
-
-```bash
-git reset --soft HEAD~1
-git reset --mixed HEAD~1
-```
-
-- `--soft`: quita el commit, pero conserva los cambios en staging.
-- `--mixed` o sin modo: quita el commit y deja los cambios en los archivos.
-- `--hard`: elimina commits y cambios locales. No usarlo sin confirmar antes
-  que no se perdera trabajo.
-
-## 7. Ramas
+## 5. Ramas
 
 ### `git branch`
 
@@ -256,25 +153,12 @@ git pull
 git switch -c feature/nombre-del-cambio
 ```
 
-## 8. Repositorios remotos
+## 6. Repositorios remotos
 
 ### `git remote`
 
 Administra las direcciones de los repositorios remotos.
 
-```bash
-git remote -v
-git remote add origin <url>
-git remote get-url origin
-git remote set-url origin <nueva-url>
-git remote remove origin
-```
-
-- `-v`: muestra URLs de lectura y escritura.
-- `add <nombre> <url>`: agrega un remoto.
-- `set-url`: cambia la URL de un remoto.
-- `remove`: elimina la referencia local al remoto; no elimina el repositorio
-  de GitHub.
 
 ### `git fetch`
 
@@ -347,60 +231,13 @@ Evita `git push --force`. Si es imprescindible reescribir una rama propia,
 siendo una operacion riesgosa y no debe usarse sobre `main`, `develop` o
 `testing` sin autorizacion.
 
-## 9. Integrar ramas
-
-### `git merge`
-
-Integra otra rama en la rama actual.
-
-```bash
-git switch develop
-git merge feature/login
-git merge --no-ff feature/login
-```
-
-- `--no-ff`: crea siempre un commit de merge, conservando la existencia de la
-  rama integrada.
-
-Si hay conflictos:
-
-```bash
-git status
-# Edita los archivos marcados y elimina los separadores de conflicto.
-git add <archivo-resuelto>
-git commit
-```
-
-Para cancelar un merge en curso:
-
-```bash
-git merge --abort
-```
-
-En este proyecto, la integracion prevista es:
-
-```text
-feature/* -> develop -> testing -> main
-```
-
 No se debe fusionar `develop` directamente con `main`.
 
 ### `git rebase`
 
 Reaplica commits sobre otra base y mantiene un historial lineal.
 
-```bash
-git switch feature/login
-git rebase develop
-git rebase --abort
-```
-
-- `--abort`: cancela el rebase y vuelve al estado anterior.
-
-No hagas rebase de ramas compartidas, porque cambia los identificadores de sus
-commits.
-
-## 10. Guardar trabajo temporal
+## 7. Guardar trabajo temporal
 
 ### `git stash`
 
@@ -421,126 +258,3 @@ git stash drop stash@{0}
 - `pop`: aplica y elimina el stash mas reciente.
 - `apply`: aplica el stash, pero lo conserva en la lista.
 - `drop`: elimina un stash concreto.
-
-## 11. Etiquetas y consulta avanzada
-
-### `git tag`
-
-Marca un commit, normalmente para versiones.
-
-```bash
-git tag
-git tag v1.0.0
-git tag -a v1.0.0 -m "Primera version"
-git push origin v1.0.0
-git push origin --tags
-```
-
-- `-a`: crea una etiqueta anotada.
-- `-m`: agrega el mensaje de la etiqueta.
-- `--tags`: publica todas las etiquetas locales que aun no estan en el remoto.
-
-### `git show`
-
-Muestra los detalles de un commit, etiqueta u objeto.
-
-```bash
-git show <commit>
-git show --stat <commit>
-```
-
-- `--stat`: muestra un resumen de archivos y lineas modificadas.
-
-### `git reflog`
-
-Muestra movimientos recientes de `HEAD` y referencias locales. Puede ayudar a
-encontrar commits despues de un reset o rebase accidental.
-
-```bash
-git reflog
-```
-
-## 12. Flujo diario recomendado
-
-```bash
-# Actualizar la rama base
-git switch develop
-git pull --rebase origin develop
-
-# Crear una rama para el cambio
-git switch -c feature/nombre-del-cambio
-
-# Trabajar y revisar
-git status
-git diff
-
-# Guardar un commit pequeno y claro
-git add <archivos>
-git diff --staged
-git commit -m "Describe el cambio"
-
-# Publicar la feature
-git push -u origin feature/nombre-del-cambio
-```
-
-Despues, se crea el pull request siguiendo el flujo del proyecto. Antes de
-fusionar, deben pasar las verificaciones requeridas.
-
-## 13. Errores frecuentes
-
-### "No aparece una rama remota"
-
-Actualiza las referencias:
-
-```bash
-git fetch origin
-git branch -r
-```
-
-### "No puedo hacer push porque el remoto tiene cambios"
-
-Integra primero los cambios remotos:
-
-```bash
-git pull --rebase origin <rama>
-git push
-```
-
-Si hay conflictos, resuelvelos, ejecuta las pruebas y continua el rebase con:
-
-```bash
-git add <archivo-resuelto>
-git rebase --continue
-```
-
-### "Commit accidentalmente un archivo"
-
-Si el archivo solo esta en staging y aun no hiciste el commit:
-
-```bash
-git restore --staged <archivo>
-```
-
-Si el archivo ya fue incluido en el ultimo commit y aun no lo publicaste:
-
-```bash
-git reset HEAD^ -- <archivo>
-git commit --amend --no-edit
-```
-
-El primer comando conserva el archivo en tu carpeta, pero lo quita del commit
-que se esta reconstruyendo.
-
-Si el commit ya fue publicado, evita reescribir el historial y usa un nuevo
-commit o `git revert`.
-
-## 14. Regla practica
-
-Antes de cualquier operacion importante:
-
-```bash
-git status
-```
-
-Verifica la rama actual y revisa los cambios antes de hacer `commit`, `merge`,
-`pull` o `push`.
